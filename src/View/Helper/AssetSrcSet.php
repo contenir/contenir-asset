@@ -51,7 +51,8 @@ final class AssetSrcSet
 
     /**
      * Escaped srcset value; the escaped path itself when the file does not
-     * exist.
+     * exist. Rungs wider than the source image are left out; when all are,
+     * the original is listed at its own width.
      *
      * @param string|array<array-key, mixed>|null $options a size set name, an array of width => "WxH", or ['sizes' => ...]
      */
@@ -61,9 +62,18 @@ final class AssetSrcSet
             return $this->escaper->escapeHtmlAttr($filepath ?? '');
         }
 
+        $source = ImageInfo::dimensions($this->rootPath, $filepath)['width'] ?? null;
         $srcset = [];
         foreach (SizeOptions::resolve($options, $this->sizes) as $width => $dimensions) {
+            if (null !== $source && $width > $source) {
+                continue;
+            }
+
             $srcset[] = self::url($filepath, (string) $dimensions) . " {$width}w";
+        }
+
+        if ([] === $srcset && null !== $source) {
+            $srcset[] = "{$filepath} {$source}w";
         }
 
         return $this->escaper->escapeHtmlAttr(implode(', ', $srcset));

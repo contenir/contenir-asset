@@ -31,7 +31,8 @@ final readonly class ImageOperations
 
     /**
      * Large display copy: fills and crops to $constraints when given,
-     * otherwise fits within 2000x2000.
+     * otherwise fits within 2000x2000 without enlarging. The fill-and-crop
+     * with $constraints can enlarge by design.
      *
      * @return list<string>
      *
@@ -41,7 +42,7 @@ final readonly class ImageOperations
     {
         $common = ['-colorspace', 'sRGB', '-strip'];
         if (null === $constraints) {
-            return [...$common, '-resize', '2000x2000', '-unsharp', '0x0.75', '-quality', '85%'];
+            return [...$common, '-resize', '2000x2000>', '-unsharp', '0x0.75', '-quality', '85%'];
         }
 
         $geometry = self::geometry($constraints);
@@ -63,7 +64,8 @@ final readonly class ImageOperations
 
     /**
      * Fit within $dimensions ("480x" or "480x320"), as used by the legacy
-     * dot-dimension resizer.
+     * dot-dimension resizer. Never enlarges: an image already within
+     * $dimensions keeps its size.
      *
      * @return list<string>
      *
@@ -76,7 +78,7 @@ final readonly class ImageOperations
             'sRGB',
             '-strip',
             '-resize',
-            self::geometry($dimensions),
+            self::geometry($dimensions) . '>',
             '-unsharp',
             '0x0.75',
             '-quality',
