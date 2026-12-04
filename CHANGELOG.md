@@ -1,5 +1,16 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- **Call to action on an asset.** `BaseAssetEntity` maps the optional
+  `cta_text` and `cta_link` columns as `ctaText` and `ctaLink`, for
+  carousel slides and the like. **Your `asset` table needs both columns**:
+  see [UPGRADE-2.0.md](UPGRADE-2.0.md) § 1 and
+  [configuration](docs/configuration.md#call-to-action), which also shows
+  how a CMS asset field lets editors fill them.
+
 ## [2.0.0-RC2] - 2026-10-23
 
 The package no longer depends on a framework: it serves laminas-mvc and

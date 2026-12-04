@@ -6,6 +6,7 @@ Key facts for code generation:
 
 - The application defines `#[Table('asset')] final class Asset extends Contenir\Asset\Model\Entity\BaseAssetEntity` and adds only extra columns (e.g. `#[Column('entry_id')] public ?int $entryId = null;`). Set `'asset' => ['entity' => Asset::class]`.
 - Properties are camelCase: `imageLg`, `mimeType`, `userId`, `assetId`. The 1.x `$asset->image_lg` style is gone.
+- Optional call to action: `ctaText` (column `cta_text`) and `ctaLink` (column `cta_link`, a URL or site path, unvalidated). The `asset` table must have both columns; escape both on output.
 - `AssetManager::addAsset($target, $user, $parent, $type)` copies owners' primary-key columns onto same-named asset columns. Targets implement `ResourceInterface`.
 - `storeAsset($asset, $target, $type, $_FILES['x'] | $path, '1200x800'?)` copies the file, makes `-lg.jpg` and `-sm.jpg` derivatives when `asset.convert` is set, and saves.
 - `updateAsset($asset, $user, ['title' => …])` takes PROPERTY names.
@@ -14,7 +15,7 @@ Key facts for code generation:
 
 ## Docs
 
-- [Configuration](docs/configuration.md): options and the required table schema
+- [Configuration](docs/configuration.md): options, the required table schema and the call-to-action columns
 - [AssetManager](docs/asset-manager.md): methods, linking, storage, errors
 - [View helpers](docs/view-helpers.md)
 - [Legacy resizer](docs/legacy-resizer.md): deprecated `.WxH` scheme

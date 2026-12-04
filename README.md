@@ -70,8 +70,8 @@ $assetManager->storeAsset($asset, $entry, 'image', $_FILES['photo'], '1200x800')
 
 ## Documentation
 
-1. [Configuration](docs/configuration.md): every `asset` option and the
-   reference table schema
+1. [Configuration](docs/configuration.md): every `asset` option, the
+   reference table schema and the call-to-action columns
 2. [AssetManager](docs/asset-manager.md): creating, storing, updating,
    sequencing and deleting assets
 3. [View helpers](docs/view-helpers.md): `asset`, `assetUrl`, `assetSize`,
