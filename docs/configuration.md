@@ -65,6 +65,8 @@ subclass.
 | `image_lg` | `imageLg` | varchar, nullable |
 | `thumbnail` | `thumbnail` | varchar, nullable |
 | `sequence` | `sequence` | integer, not null, default 0 |
+| `cta_text` | `ctaText` | varchar, nullable |
+| `cta_link` | `ctaLink` | varchar, nullable |
 
 MySQL example:
 
@@ -80,6 +82,49 @@ CREATE TABLE asset (
     image_lg  VARCHAR(255) NULL,
     thumbnail VARCHAR(255) NULL,
     sequence  INT          NOT NULL DEFAULT 0,
+    cta_text  VARCHAR(255) NULL,
+    cta_link  VARCHAR(255) NULL,
     entry_id  INT          NULL
 );
+```
+
+## Call to action
+
+`ctaText` and `ctaLink` give an asset a call to action, such as a
+carousel slide's "Shop Now" leading to `/collection`. Both are optional.
+The link is stored as entered: a full URL or a path on the site. Nothing
+validates or resolves it, so escape both when you print them:
+
+```php
+<?php if (null !== $slide->ctaText && null !== $slide->ctaLink): ?>
+    <a href="<?= $this->escapeHtmlAttr($slide->ctaLink) ?>"><?= $this->escapeHtml($slide->ctaText) ?></a>
+<?php endif ?>
+```
+
+In the Contenir CMS, an asset field shows the columns when its
+`<details>` lists them. `<details>` sits beside the field's `<lookup>`,
+and is keyed by column name. Editors then fill them in the file browser's
+details panel and on the asset's own screen:
+
+```xml
+<slides>
+    <label>Slides</label>
+    <type>multiImageLookup</type>
+    <details>
+        <cta_text>
+            <label>Call to action</label>
+            <description>The button text, such as "Shop Now".</description>
+        </cta_text>
+        <cta_link>
+            <label>Call to action link</label>
+            <description>A full URL, or a path on this site such as /collection.</description>
+        </cta_link>
+    </details>
+    <title>title</title>
+    <preview>path</preview>
+    <lookup>
+        <table>asset</table>
+        <!-- … the field's usual lookup … -->
+    </lookup>
+</slides>
 ```

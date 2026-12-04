@@ -43,12 +43,26 @@ final class Asset extends BaseAssetEntity
   ALTER TABLE asset ADD COLUMN mime_type VARCHAR(100) NULL AFTER path;
   ALTER TABLE asset ADD COLUMN image_lg VARCHAR(255) NULL AFTER mime_type;
   ALTER TABLE asset ADD COLUMN sequence INT NOT NULL DEFAULT 0 AFTER active;
+  ALTER TABLE asset ADD COLUMN cta_text VARCHAR(255) NULL AFTER sequence;
+  ALTER TABLE asset ADD COLUMN cta_link VARCHAR(255) NULL AFTER cta_text;
   UPDATE asset SET type = 'image' WHERE type IS NULL;
   ```
 
   Skip any column you already have, and give `type` a value that suits
   your data. Making `type` NOT NULL with a default afterwards stops new
   rows from arriving without one.
+- **Call-to-action columns (after 2.0.0-RC2):** `BaseAssetEntity` maps
+  `cta_text` and `cta_link` (`ctaText`, `ctaLink`). A site already on
+  RC1 or RC2 must add both columns before it updates, or every asset select
+  and insert fails on the missing columns:
+
+  ```sql
+  ALTER TABLE asset ADD COLUMN cta_text VARCHAR(255) NULL AFTER sequence;
+  ALTER TABLE asset ADD COLUMN cta_link VARCHAR(255) NULL AFTER cta_text;
+  ```
+
+  If your `Asset` subclass already declares `ctaText` or `ctaLink`,
+  remove them: the base class maps them now.
 
 ## 2. Configuration and services
 
