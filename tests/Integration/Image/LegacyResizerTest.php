@@ -82,7 +82,7 @@ final class LegacyResizerTest extends TestCase
         $destination = $this->resizer()->resize('gallery', '20x', 'photo.png');
 
         static::assertSame(
-            [realpath($this->publicPath) . '/asset/gallery/.20x/photo.png', true, '20x'],
+            [realpath($this->publicPath) . '/asset/gallery/.20x/photo.png', true, '20x>'],
             [
                 $destination,
                 null !== $destination && is_file($destination),

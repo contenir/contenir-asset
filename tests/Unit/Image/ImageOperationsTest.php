@@ -58,7 +58,7 @@ final class ImageOperationsTest extends TestCase
     public function largeFitsWithin2000PixelsByDefault(): void
     {
         static::assertSame(
-            ['-colorspace', 'sRGB', '-strip', '-resize', '2000x2000', '-unsharp', '0x0.75', '-quality', '85%'],
+            ['-colorspace', 'sRGB', '-strip', '-resize', '2000x2000>', '-unsharp', '0x0.75', '-quality', '85%'],
             ImageOperations::large(),
         );
     }
@@ -77,7 +77,7 @@ final class ImageOperationsTest extends TestCase
     public function resizeFitsWithinDimensions(): void
     {
         static::assertSame(
-            ['-colorspace', 'sRGB', '-strip', '-resize', '480x', '-unsharp', '0x0.75', '-quality', '85%'],
+            ['-colorspace', 'sRGB', '-strip', '-resize', '480x>', '-unsharp', '0x0.75', '-quality', '85%'],
             ImageOperations::resize('480x'),
         );
     }

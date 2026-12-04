@@ -84,7 +84,7 @@ final class ImageHelpersTest extends TestCase
     #[Test]
     public function srcsetFactoryReadsRootPathAndSizeSets(): void
     {
-        $this->createImage('/asset/x.png', 10, 10);
+        $this->createImage('/asset/x.png', 100, 10);
         $helper = (new AssetSrcSetFactory())(new InMemoryContainer([
             'config' => [
                 'view_helper_config' => [
@@ -103,9 +103,23 @@ final class ImageHelpersTest extends TestCase
      * @mago-expect analysis:deprecated-class Tests the deprecated legacy srcset helper.
      */
     #[Test]
+    public function srcsetFallsBackToTheOriginalWhenEveryRungIsWider(): void
+    {
+        $srcset = new AssetSrcSet($this->publicPath);
+
+        static::assertSame(
+            (new Escaper())->escapeHtmlAttr('/asset/landscape.png 800w'),
+            $srcset('/asset/landscape.png', [1000 => '1000', 1200 => '1200']),
+        );
+    }
+
+    /**
+     * @mago-expect analysis:deprecated-class Tests the deprecated legacy srcset helper.
+     */
+    #[Test]
     public function srcsetHandlesFilesWithoutExtension(): void
     {
-        $this->createImage('/asset/raw', 10, 10);
+        $this->createImage('/asset/raw', 100, 10);
 
         static::assertSame(
             (new Escaper())->escapeHtmlAttr('/asset/.100x/raw 100w'),
@@ -117,9 +131,23 @@ final class ImageHelpersTest extends TestCase
      * @mago-expect analysis:deprecated-class Tests the deprecated legacy srcset helper.
      */
     #[Test]
+    public function srcsetKeepsEveryRungWhenDimensionsAreUnreadable(): void
+    {
+        $srcset = new AssetSrcSet($this->publicPath);
+
+        static::assertSame(
+            (new Escaper())->escapeHtmlAttr('/asset/.1000x/not-an-image.png 1000w'),
+            $srcset('/asset/not-an-image.png', [1000 => '1000']),
+        );
+    }
+
+    /**
+     * @mago-expect analysis:deprecated-class Tests the deprecated legacy srcset helper.
+     */
+    #[Test]
     public function srcsetListsDotDimensionUrls(): void
     {
-        $this->createImage('/asset/my photos/big shot.png', 10, 10);
+        $this->createImage('/asset/my photos/big shot.png', 960, 10);
         $srcset = new AssetSrcSet($this->publicPath, ['card' => [480 => '480', 960 => '960x540']]);
 
         static::assertSame(
@@ -141,6 +169,20 @@ final class ImageHelpersTest extends TestCase
         static::assertSame(
             [(new Escaper())->escapeHtmlAttr('/asset/missing.png'), ''],
             [$srcset('/asset/missing.png', options: 'card'), $srcset(null)],
+        );
+    }
+
+    /**
+     * @mago-expect analysis:deprecated-class Tests the deprecated legacy srcset helper.
+     */
+    #[Test]
+    public function srcsetSkipsRungsWiderThanTheSourceAndKeepsEqualOnes(): void
+    {
+        $srcset = new AssetSrcSet($this->publicPath);
+
+        static::assertSame(
+            (new Escaper())->escapeHtmlAttr('/asset/.400x/landscape.png 400w, /asset/.800x/landscape.png 800w'),
+            $srcset('/asset/landscape.png', [400 => '400', 800 => '800', 801 => '801', 1200 => '1200']),
         );
     }
 

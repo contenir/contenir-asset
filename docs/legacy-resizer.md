@@ -11,6 +11,11 @@ kept for sites that still emit these URLs.
 <!-- /asset/gallery/.480x/photo.jpg 480w, /asset/gallery/.960x540/photo.jpg 960w -->
 ```
 
+Images are never enlarged. The resizer only shrinks, and `assetSrcSet()`
+leaves out rungs wider than the source image (a rung equal to the source
+width is kept). If every rung is wider, the original path is listed at the
+source width. If the source dimensions cannot be read, every rung is kept.
+
 The resizing lives here, in the `LegacyResizer` service that
 `ConfigProvider` registers; the route that maps
 `/asset/<folder>/.<WxH>/<file>` onto it comes from the framework adapter:

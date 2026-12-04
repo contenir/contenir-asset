@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- **Images are never enlarged.** `ImageOperations::resize()` and the
+  default `ImageOperations::large()` append `>` to the geometry, so
+  ImageMagick only shrinks. `assetSrcSet()` leaves out rungs wider than the
+  source image, and lists the original at its own width when every rung is
+  wider. When the dimensions cannot be read, every rung is kept.
+
 ## [2.0.0-RC2] - 2026-10-23
 
 The package no longer depends on a framework: it serves laminas-mvc and
