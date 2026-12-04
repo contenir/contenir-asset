@@ -25,6 +25,7 @@ use Override;
  * @api
  *
  * @mago-expect lint:class-name Keeps the 1.x class name so applications only change their subclass bodies.
+ * @mago-expect lint:too-many-properties One property per column of the asset table.
  */
 abstract class BaseAssetEntity implements ResourceInterface
 {
