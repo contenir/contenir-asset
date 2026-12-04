@@ -59,6 +59,20 @@ abstract class BaseAssetEntity implements ResourceInterface
     #[Column]
     public int $sequence = 0;
 
+    /**
+     * Call-to-action text shown with the asset, such as a carousel slide's
+     * "Shop Now".
+     */
+    #[Column('cta_text')]
+    public ?string $ctaText = null;
+
+    /**
+     * Where the call to action leads: a URL or a site path such as
+     * "/collection". Stored as entered; nothing validates or resolves it.
+     */
+    #[Column('cta_link')]
+    public ?string $ctaLink = null;
+
     #[Override]
     public function getResourceId(): string
     {
